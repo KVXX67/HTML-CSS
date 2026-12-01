@@ -1,0 +1,55 @@
+/* Styles de base */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+section {
+    width: 80%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 40px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style par défaut pour toutes les sections - background #88c1d0 (pour ≥ 1921px) */
+section {
+    background-color: #88c1d0;
+    color: #333;
+}
+
+/* Résolution 1680px - 1920px - background #ffca4b */
+@media screen and (min-width: 1680px) and (max-width: 1920px) {
+    section {
+        background-color: #ffca4b;
+        color: #333;
+    }
+}
+
+/* Résolution 1280px - 1679px - background #275fa0 */
+@media screen and (min-width: 1280px) and (max-width: 1679px) {
+    section {
+        background-color: #275fa0;
+        color: white;
+    }
+}
+
+/* Résolution < 1280px - background #ffffff */
+@media screen and (max-width: 1279px) {
+    section {
+        background-color: #ffffff;
+        color: #333;
+        border: 2px solid #ddd;
+    }
+}

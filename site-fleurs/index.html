@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BloomPetals — Artisan fleuriste. Bouquets personnalisés, décoration florale d'événements, ateliers de composition florale.">
+  <meta name="theme-color" content="#fdfaf6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <title>BloomPetals — Artisan Fleuriste</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="BloomPetals — Accueil">
+        <img src="img/logo-bloompetals.png" alt="" class="logo__img" width="40" height="40" aria-hidden="true">
+        BloomPetals
+      </a>
+
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link nav__link--active" aria-current="page">Accueil</a></li>
+          <li><a href="entreprise.html" class="nav__link">Entreprise</a></li>
+          <li><a href="realisations.html" class="nav__link">Réalisations</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--primary nav__cta">Nous contacter</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main-content" role="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <span class="hero__tag">Artisan fleuriste depuis 2018</span>
+        <h1 id="hero-title" class="hero__title">Bloom<span>Petals</span></h1>
+        <p class="hero__description">
+          Chez BloomPetals, nous croyons que chaque célébration mérite d'être parée de la beauté naturelle des fleurs.
+          Nos artisans floraux talentueux créent des arrangements uniques et époustouflants qui émerveilleront vos invités.
+        </p>
+        <div class="hero__actions">
+          <a href="realisations.html" class="btn btn--secondary">Voir nos créations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Nos services</span>
+          <h2 id="services-title" class="section__title">Ce que nous faisons</h2>
+          <p class="section__subtitle">Trois expertises florales pour sublimer tous vos moments précieux, du bouquet sur-mesure à la décoration d'événement complet.</p>
+        </header>
+
+        <div class="services__grid">
+          <!-- Service 1 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </div>
+            <h3 class="service-card__title">Création de bouquets personnalisés</h3>
+            <p class="service-card__description">
+              BloomPetals offre un service de création de bouquets floraux entièrement personnalisés pour toutes les occasions.
+              Que ce soit pour un mariage élégant, un anniversaire chaleureux ou un événement d'entreprise sophistiqué,
+              notre équipe travaille en étroite collaboration avec vous pour concevoir des arrangements sur mesure.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <h3 class="service-card__title">Décoration florale d'événements</h3>
+            <p class="service-card__description">
+              Notre équipe transforme les lieux de fêtes en espaces enchanteurs avec des fleurs fraîches et luxuriantes.
+              Des centres de table élégants aux arches florales majestueuses, nous concevons des décors qui captivent vos invités.
+              Livraison, installation et décoration sur place incluses pour une expérience sans stress.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="service-card__title">Ateliers de composition florale</h3>
+            <p class="service-card__description">
+              Des ateliers interactifs parfaits pour les amateurs de fleurs et passionnés de design floral.
+              Nos experts guident les participants dans la création de leurs propres arrangements.
+              Idéal pour team building, EVJF ou fêtes privées — chacun repart avec sa création unique.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALEURS / ENGAGEMENTS -->
+    <section class="values section section--alt" aria-labelledby="values-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Notre engagement</span>
+          <h2 id="values-title" class="section__title">Pourquoi choisir BloomPetals</h2>
+        </header>
+
+        <div class="values__grid">
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+            </div>
+            <h3 class="value-card__title">Créativité illimitée</h3>
+            <p class="value-card__text">Nous repoussons les limites pour concevoir des bouquets uniques et mémorables qui ajoutent une touche magique à votre événement.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <h3 class="value-card__title">Fleurs fraîches & durables</h3>
+            <p class="value-card__text">Nous sélectionnons uniquement les fleurs les plus fraîches de la plus haute qualité pour garantir la beauté de nos créations.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 class="value-card__title">Service personnalisé</h3>
+            <p class="value-card__text">Notre équipe dévouée est à votre écoute à chaque étape, offrant un service sur mesure pour surpasser vos attentes.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3 class="value-card__title">Ponctualité & professionnalisme</h3>
+            <p class="value-card__text">Nous livrons nos créations à temps et installons chaque arrangement précisément avec soin et attention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: var(--color-burgundy); color: var(--color-cream); text-align: center;">
+      <div class="container">
+        <h2 style="color: var(--color-cream); margin-bottom: var(--space-4);">Prêt à fleurir votre événement ?</h2>
+        <p style="color: rgba(253,250,246,0.8); margin-bottom: var(--space-6); max-width: 40rem; margin-left: auto; margin-right: auto;">
+          Discutons de votre projet et créons ensemble quelque chose d'exceptionnel.
+        </p>
+        <a href="contact.html" class="btn btn--secondary" style="border-color: var(--color-cream); color: var(--color-cream);">Nous contacter</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+        <img src="img/logo-bloompetals.png" alt="" class="footer__logo-img" width="32" height="32" aria-hidden="true">
+        BloomPetals
+      </a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navigation">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__list">
+            <li><a href="index.html" class="footer__link">Accueil</a></li>
+            <li><a href="entreprise.html" class="footer__link">Entreprise</a></li>
+            <li><a href="realisations.html" class="footer__link">Réalisations</a></li>
+            <li><a href="contact.html" class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Services</h3>
+          <ul class="footer__list">
+            <li><a href="#services" class="footer__link">Bouquets personnalisés</a></li>
+            <li><a href="#services" class="footer__link">Décoration d'événements</a></li>
+            <li><a href="#services" class="footer__link">Ateliers floraux</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Contact</h3>
+          <ul class="footer__list">
+            <li><a href="tel:+33123456789" class="footer__link">01 23 45 67 89</a></li>
+            <li><a href="mailto:contact@bloompetals.fr" class="footer__link">contact@bloompetals.fr</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('main-nav');
+      if (!btn || !nav) return;
+
+      btn.addEventListener('click', function() {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('nav--open');
+      });
+
+      // Close menu on link click
+      nav.querySelectorAll('.nav__link').forEach(function(link) {
+        link.addEventListener('click', function() {
+          nav.classList.remove('nav--open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

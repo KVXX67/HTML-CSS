@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arborescence du projet Mini-ORM & Query Builder en Java — Structure des fichiers et organisation du code">
+  <title>Mini-ORM & Query Builder — Structure du projet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page">
+    <header class="header">
+      <a href="../mon-cv.html" class="back-link link" style="position:absolute;left:var(--container-padding);top:50%;transform:translateY(-50%);font-size:var(--text-sm);">← Retour au CV</a>
+      <h1 class="name">Mini-ORM & Query Builder</h1>
+      <p class="title-line">Java · JDBC · H2 · Maven</p>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="section">
+        <h2 class="section-title">Arborescence</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+          <pre class="file-tree"><code>mini-orm/
+├── .github/workflows/    # CI, release Maven Central
+├── src/main/java/.../miniorm/
+│   ├── annotation/       # @Entity, @Id, @Column, @JoinColumn, @OneToMany, @ManyToOne, @Transient
+│   ├── core/             # EntityManager, Factory, Configuration, MetadataRegistry, Session
+│   ├── query/            # QueryBuilder, CriteriaQuery, Expression, JoinType, Order
+│   ├── mapping/          # EntityMetadata, FieldMetadata, RelationMetadata, ColumnResolver
+│   ├── sql/              # SqlGenerator, Dialect, H2Dialect, ParameterBinder
+│   ├── connection/       # ConnectionPool (HikariCP), PooledConnection, TransactionManager
+│   ├── proxy/            # LazyLoader, EntityProxy
+│   ├── exception/        # ORMException, MappingException, QueryException, TransactionException
+│   └── util/             # ReflectionUtils, StringUtils, ClassUtils
+├── src/main/resources/   # orm.properties, logback.xml
+├── src/test/             # Integration + unit tests, fixtures (User, Post, Comment, Profile)
+├── pom.xml               # Maven: H2, HikariCP, SLF4J, JUnit 5
+├── README.md, LICENSE, .gitignore</code></pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Points clés</h2>
+        <div class="divider"></div>
+
+        <div class="projects-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Mapping annotations</strong><br><small style="color:var(--color-text-secondary);">@Entity, @Id, @Column, @JoinColumn, @OneToMany, @ManyToOne parsées par réflexion.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Query Builder fluent</strong><br><small style="color:var(--color-text-secondary);">API chainable: select().from().where().join().orderBy().limit().offset(). SQL dialecte-aware.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Lazy loading</strong><br><small style="color:var(--color-text-secondary);">Proxies dynamiques pour @OneToMany. Chargement transparent à l'accès.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Pool & Transactions</strong><br><small style="color:var(--color-text-secondary);">HikariCP + API transactionnelle: begin, commit, rollback, savepoints.</small></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Exemples</h2>
+        <div class="divider"></div>
+
+        <div class="card" style="overflow-x:auto;">
+          <h3 style="font-family:var(--font-serif);font-size:var(--text-lg);margin-bottom:var(--space-3);color:var(--color-text-primary);">Entité</h3>
+          <pre style="font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--leading-normal);background:var(--color-bg-alt);padding:var(--space-3);border-radius:var(--radius-md);overflow-x:auto;"><code>@Entity(table = "users")
+public class User {
+    @Id @GeneratedValue
+    @Column(name = "id") private Long id;
+    @Column(name = "email", nullable = false, unique = true) private String email;
+    @Column(name = "full_name", length = 100) private String fullName;
+    @OneToMany(mappedBy = "author", fetch = FetchType.LAZY) private List<Post> posts = new ArrayList<>();
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "profile_id", referencedColumnName = "id") private Profile profile;
+}</code></pre>
+        </div>
+
+        <div class="card" style="overflow-x:auto;margin-top:var(--space-4);">
+          <h3 style="font-family:var(--font-serif);font-size:var(--text-lg);margin-bottom:var(--space-3);color:var(--color-text-primary);">Query Builder</h3>
+          <pre style="font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--leading-normal);background:var(--color-bg-alt);padding:var(--space-3);border-radius:var(--radius-md);overflow-x:auto;"><code>// Requête simple
+List<User> users = em.createQueryBuilder(User.class)
+    .select("u")
+    .where("u.email").like("%@example.com")
+    .orderBy("u.createdAt", Order.DESC)
+    .limit(20).getResultList();
+
+// Jointure avec fetch
+List<Post> posts = em.createQueryBuilder(Post.class)
+    .select("p").leftJoin("p.author", "a")
+    .where("a.email").eq("john@example.com")
+    .fetchJoin("p.comments").getResultList();
+
+// Criteria type-safe
+CriteriaQuery<User> cq = em.getCriteriaBuilder().createQuery(User.class);
+Root<User> u = cq.from(User.class);
+cq.select(u).where(cb.like(u.get("email"), "%@example.com"));
+List<User> result = em.createQuery(cq).getResultList();</code></pre>
+        </div>
+
+        <div class="card" style="overflow-x:auto;margin-top:var(--space-4);">
+          <h3 style="font-family:var(--font-serif);font-size:var(--text-lg);margin-bottom:var(--space-3);color:var(--color-text-primary);">Transactions</h3>
+          <pre style="font-family:var(--font-mono);font-size:var(--text-xs);line-height:var(--leading-normal);background:var(--color-bg-alt);padding:var(--space-3);border-radius:var(--radius-md);overflow-x:auto;"><code>TransactionManager tm = em.getTransactionManager();
+
+tm.executeInTransaction(() -> {
+    User user = new User(); user.setEmail("new@example.com");
+    em.persist(user);
+    Profile profile = new Profile(); profile.setBio("Developer");
+    user.setProfile(profile); em.persist(profile);
+    return user;
+});
+
+// Ou manuellement
+tm.begin();
+try { em.persist(entity); tm.commit(); }
+catch (Exception e) { tm.rollback(); throw e; }</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><p class="footer-copyright">&copy; 2026 Iheb Chaouch — Mini-ORM Java</p></footer>
+  </div>
+</body>
+</html>

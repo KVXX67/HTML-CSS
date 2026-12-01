@@ -1,0 +1,191 @@
+/* Styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Header / Navbar */
+header {
+    background-color: #333;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: #88c1d0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Navigation links - Desktop */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #88c1d0;
+}
+
+/* Hamburger button - Hidden on desktop */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Sections */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+section {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 40px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style par défaut pour toutes les sections - background #88c1d0 (pour ≥ 1921px) */
+section {
+    background-color: #88c1d0;
+    color: #333;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+
+/* Résolution 1680px - 1920px - background #ffca4b */
+@media screen and (min-width: 1680px) and (max-width: 1920px) {
+    section {
+        background-color: #ffca4b;
+        color: #333;
+    }
+}
+
+/* Résolution 1280px - 1679px - background #275fa0 */
+@media screen and (min-width: 1280px) and (max-width: 1679px) {
+    section {
+        background-color: #275fa0;
+        color: white;
+    }
+}
+
+/* Résolution < 1280px - background #ffffff */
+@media screen and (max-width: 1279px) {
+    section {
+        background-color: #ffffff;
+        color: #333;
+        border: 2px solid #ddd;
+    }
+}
+
+/* MOBILE: ≤ 767px - Hamburger Menu */
+@media screen and (max-width: 767px) {
+    /* Hamburger button visible */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Navigation links hidden by default */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #333;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        gap: 1rem;
+        display: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Navigation links visible when active */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.5rem;
+    }
+
+    /* Hamburger animation when active */
+    .hamburger.active .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Adjust sections for mobile */
+    main {
+        padding: 1rem;
+    }
+
+    section {
+        padding: 30px 20px;
+        font-size: 1.2rem;
+    }
+}

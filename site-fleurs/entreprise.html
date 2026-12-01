@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BloomPetals — Notre équipe d'artisans fleuristes passionnés. Découvrez notre histoire, nos valeurs et les visages derrière vos créations florales.">
+  <meta name="theme-color" content="#fdfaf6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <title>Entreprise — BloomPetals</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="BloomPetals — Accueil">
+        <img src="img/logo-bloompetals.png" alt="" class="logo__img" width="40" height="40" aria-hidden="true">
+        BloomPetals
+      </a>
+
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="entreprise.html" class="nav__link nav__link--active" aria-current="page">Entreprise</a></li>
+          <li><a href="realisations.html" class="nav__link">Réalisations</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--primary nav__cta">Nous contacter</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main-content" role="main">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header" aria-labelledby="page-title">
+      <div class="container page-header__inner">
+        <span class="page-header__tag">Qui sommes-nous</span>
+        <h1 id="page-title" class="page-header__title">Bloom<span>Petals</span></h1>
+        <p class="page-header__text">
+          Une équipe d'artisans fleuristes passionnés, unis par l'amour du beau et le désir de transformer chaque événement en moment inoubliable.
+        </p>
+      </div>
+    </header>
+
+    <!-- HISTOIRE / VALEURS -->
+    <section class="story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__image" aria-hidden="true">
+            <img src="img/image5.jpg" alt="Atelier BloomPetals - artisans fleuristes au travail" loading="eager" fetchpriority="high" width="600" height="450">
+          </div>
+          <div class="story__content">
+            <h2 id="story-title" class="section__title">Notre histoire</h2>
+            <p>
+              Chez BloomPetals, nous croyons que chaque célébration mérite d'être parée de la beauté naturelle des fleurs.
+              Fondée en 2018 par Marie Dupont, artisan fleuriste de formation, notre entreprise est née d'une passion
+              transmise de génération en génération.
+            </p>
+            <p>
+              Ce qui a commencé comme un petit atelier dans le Marais est devenu une référence parisienne pour la création
+              florale d'exception. Aujourd'hui, notre équipe de six artisans partage la même exigence : sélectionner les
+              plus belles fleurs, composer avec justesse, et livrer l'émotion à chaque pétale.
+            </p>
+            <p>
+              Notre atelier-boutique reste le cœur battant de BloomPetals. C'est là que chaque commande prend vie,
+              que les mariages se préparent mois après mois, et que nos ateliers accueillent les passionnés curieux
+              d'apprendre l'art de la composition.
+            </p>
+                      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉQUIPE -->
+    <section class="team" aria-labelledby="team-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Notre équipe</span>
+          <h2 id="team-title" class="section__title">Les artisans derrière vos fleurs</h2>
+          <p class="section__subtitle">Des passionnés aux parcours complémentaires, unis par l'excellence et la créativité.</p>
+        </header>
+
+        <p class="team__intro">
+          Chaque membre de l'équipe apporte son expertise unique — du design floral à la logistique d'événement,
+          en passant par la pédagogie de nos ateliers. Découvrez les visages qui donnent vie à vos projets.
+        </p>
+
+        <div class="team__grid">
+          <!-- Membre 1 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo1.jpg" alt="Portrait de Pivoine" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Pivoine</h3>
+            </div>
+          </article>
+
+          <!-- Membre 2 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo2.jpg" alt="Portrait de Rosier" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Rosier</h3>
+            </div>
+          </article>
+
+          <!-- Membre 3 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo3.jpg" alt="Portrait de Lisianthus" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Lisianthus</h3>
+            </div>
+          </article>
+
+          <!-- Membre 4 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo4.jpg" alt="Portrait d'Eucalyptus" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Eucalyptus</h3>
+            </div>
+          </article>
+
+          <!-- Membre 5 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo5..jpg" alt="Portrait de Gypsophile" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Gypsophile</h3>
+            </div>
+          </article>
+
+          <!-- Membre 6 -->
+          <article class="team-card">
+            <div class="team-card__image" aria-hidden="true">
+              <img src="img/photos de l_équipe/photo6.jpg" alt="Portrait de Ranunculus" loading="lazy" width="400" height="460">
+            </div>
+            <div class="team-card__content">
+              <h3 class="team-card__name">Ranunculus</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- CTA -->
+    <section class="section" style="background: var(--color-burgundy); color: var(--color-cream); text-align: center;">
+      <div class="container">
+        <h2 style="color: var(--color-cream); margin-bottom: var(--space-4);">Envie de nous rencontrer ?</h2>
+        <p style="color: rgba(253,250,246,0.8); margin-bottom: var(--space-6); max-width: 40rem; margin-left: auto; margin-right: auto;">
+          Passez nous voir à l'atelier, discutons de votre projet autour d'un thé.
+        </p>
+        <a href="contact.html" class="btn btn--secondary" style="border-color: var(--color-cream); color: var(--color-cream);">Nous contacter</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+        <img src="img/logo-bloompetals.png" alt="" class="footer__logo-img" width="32" height="32" aria-hidden="true">
+        BloomPetals
+      </a>
+          <p class="footer__tagline">Artisan fleuriste passionné, créant des émotions florales pour vos plus beaux moments depuis 2018.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navigation">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__list">
+            <li><a href="index.html" class="footer__link">Accueil</a></li>
+            <li><a href="entreprise.html" class="footer__link">Entreprise</a></li>
+            <li><a href="realisations.html" class="footer__link">Réalisations</a></li>
+            <li><a href="contact.html" class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Services</h3>
+          <ul class="footer__list">
+            <li><a href="index.html#services" class="footer__link">Bouquets personnalisés</a></li>
+            <li><a href="index.html#services" class="footer__link">Décoration d'événements</a></li>
+            <li><a href="index.html#services" class="footer__link">Ateliers floraux</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Contact</h3>
+          <ul class="footer__list">
+            <li><a href="tel:+33123456789" class="footer__link">01 23 45 67 89</a></li>
+            <li><a href="mailto:contact@bloompetals.fr" class="footer__link">contact@bloompetals.fr</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('main-nav');
+      if (!btn || !nav) return;
+
+      btn.addEventListener('click', function() {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('nav--open');
+      });
+
+      nav.querySelectorAll('.nav__link').forEach(function(link) {
+        link.addEventListener('click', function() {
+          nav.classList.remove('nav--open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

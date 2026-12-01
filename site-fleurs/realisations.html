@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BloomPetals — Nos réalisations florales : mariages, événements d'entreprise, bouquets personnalisés, ateliers. Découvrez notre portfolio de créations artisanales.">
+  <meta name="theme-color" content="#fdfaf6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <title>Réalisations — BloomPetals</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="BloomPetals — Accueil">
+        <img src="img/logo-bloompetals.png" alt="" class="logo__img" width="40" height="40" aria-hidden="true">
+        BloomPetals
+      </a>
+
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="entreprise.html" class="nav__link">Entreprise</a></li>
+          <li><a href="realisations.html" class="nav__link nav__link--active" aria-current="page">Réalisations</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--primary nav__cta">Nous contacter</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main-content" role="main">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header" aria-labelledby="page-title">
+      <div class="container page-header__inner">
+        <span class="page-header__tag">Notre portfolio</span>
+        <h1 id="page-title" class="page-header__title">Réalis<span>ations</span></h1>
+        <p class="page-header__text">
+          Chaque projet raconte une histoire. Découvrez une sélection de nos créations récentes — mariages, événements corporate, bouquets d'exception et moments d'atelier.
+        </p>
+      </div>
+    </header>
+
+    <!-- FILTRES -->
+    <section class="section realizations" aria-labelledby="realizations-title">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__tag">Filtrer par catégorie</span>
+          <h2 id="realizations-title" class="section__title" style="text-align:center; margin-bottom:0;">Toutes nos créations</h2>
+        </header>
+
+        <div class="realizations__filters" role="tablist" aria-label="Filtres de réalisations">
+          <button class="filter-btn filter-btn--active" role="tab" aria-selected="true" data-filter="all">Tout</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="mariage">Mariages</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="evenement">Événements</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="bouquet">Bouquets</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="atelier">Ateliers</button>
+        </div>
+
+        <!-- MOSAÏQUE DE RÉALISATIONS -->
+        <div class="realizations__grid" role="list" aria-label="Grille de réalisations">
+
+          <!-- 1. Mariage - Large -->
+          <article class="realization-card realization-card--wide" role="listitem" data-category="mariage">
+            <img src="img/image1.jpg" alt="Arche florale majestueuse pour cérémonie de mariage - roses, pivoines et feuillages" loading="eager" fetchpriority="high" width="800" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Mariage</span>
+              <h3 class="realization-card__title">Arche de cérémonie — Château de Vaux</h3>
+            </div>
+          </article>
+
+          <!-- 2. Mariage - Standard -->
+          <article class="realization-card" role="listitem" data-category="mariage">
+            <img src="img/image2.jpg" alt="Centres de table élégants pour réception de mariage - compositions basses roses et blanches" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Mariage</span>
+              <h3 class="realization-card__title">Centres de table — Domaine de la Roseraie</h3>
+            </div>
+          </article>
+
+          <!-- 3. Événement - Standard -->
+          <article class="realization-card" role="listitem" data-category="evenement">
+            <img src="img/image3.jpg" alt="Décoration florale pour événement d'entreprise - compositions modernes vert et blanc" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Événement</span>
+              <h3 class="realization-card__title">Soirée corporate — Tour Montparnasse</h3>
+            </div>
+          </article>
+
+          <!-- 4. Bouquet - Tall -->
+          <article class="realization-card realization-card--tall" role="listitem" data-category="bouquet">
+            <img src="img/image4.jpg" alt="Bouquet de mariée romantique - roses jardin, lisianthus, eucalyptus" loading="lazy" width="400" height="800">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Bouquet</span>
+              <h3 class="realization-card__title">Bouquet de mariée — Collection Printemps</h3>
+            </div>
+          </article>
+
+          <!-- 5. Atelier - Standard -->
+          <article class="realization-card" role="listitem" data-category="atelier">
+            <img src="img/image5.jpg" alt="Atelier composition florale - participants créant leurs couronnes de fleurs" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Atelier</span>
+              <h3 class="realization-card__title">Atelier couronnes — Team building LVMH</h3>
+            </div>
+          </article>
+
+          <!-- 6. Mariage - Standard -->
+          <article class="realization-card" role="listitem" data-category="mariage">
+            <img src="img/image6.jpg" alt="Allée de cérémonie fleurie - pétales de roses et lanternes" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Mariage</span>
+              <h3 class="realization-card__title">Allée fleurie — Abbaye de Royaumont</h3>
+            </div>
+          </article>
+
+          <!-- 7. Événement - Large -->
+          <article class="realization-card realization-card--wide" role="listitem" data-category="evenement">
+            <img src="img/image7.jpg" alt="Installation florale suspendue pour gala d'entreprise - orchidées et feuillages retombants" loading="lazy" width="800" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Événement</span>
+              <h3 class="realization-card__title">Installation suspendue — Gala Fondation</h3>
+            </div>
+          </article>
+
+          <!-- 8. Bouquet - Standard -->
+          <article class="realization-card" role="listitem" data-category="bouquet">
+            <img src="img/image8.jpg" alt="Bouquet d'anniversaire coloré - tournesols, dahlias, zinnias" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Bouquet</span>
+              <h3 class="realization-card__title">Bouquet anniversaire — 50 ans</h3>
+            </div>
+          </article>
+
+          <!-- 9. Atelier - Standard -->
+          <article class="realization-card" role="listitem" data-category="atelier">
+            <img src="img/image9.jpg" alt="Atelier kokedama - mains créant des boules de mousse japonaises" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Atelier</span>
+              <h3 class="realization-card__title">Atelier kokedama — EVJF</h3>
+            </div>
+          </article>
+
+          <!-- 10. Mariage - Large (image10) -->
+          <article class="realization-card realization-card--wide" role="listitem" data-category="mariage">
+            <img src="img/image10.jpg" alt="Table d'honneur somptueuse - compositions hautes, chandeliers, miroirs" loading="lazy" width="800" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Mariage</span>
+              <h3 class="realization-card__title">Table d'honneur — Hôtel Particulier</h3>
+            </div>
+          </article>
+
+          <!-- 11. Événement - Standard (image11) -->
+          <article class="realization-card" role="listitem" data-category="evenement">
+            <img src="img/image11.jpg" alt="Réception cocktail - compositions sur mange-debout, fleurs champêtres" loading="lazy" width="400" height="400">
+            <div class="realization-card__content">
+              <span class="realization-card__category">Événement</span>
+              <h3 class="realization-card__title">Cocktail dinatoire — Showroom Marais</h3>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align:center; margin-top:var(--space-10);">
+          <p style="color:var(--color-text-light); margin-bottom:var(--space-4); max-width:40rem; margin-left:auto; margin-right:auto;">
+            Vous avez un projet en tête ? Chaque création commence par une conversation.
+          </p>
+          <a href="contact.html" class="btn btn--primary">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+        <img src="img/logo-bloompetals.png" alt="" class="footer__logo-img" width="32" height="32" aria-hidden="true">
+        BloomPetals
+      </a>
+          <p class="footer__tagline">Artisan fleuriste passionné, créant des émotions florales pour vos plus beaux moments depuis 2018.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navigation">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__list">
+            <li><a href="index.html" class="footer__link">Accueil</a></li>
+            <li><a href="entreprise.html" class="footer__link">Entreprise</a></li>
+            <li><a href="realisations.html" class="footer__link">Réalisations</a></li>
+            <li><a href="contact.html" class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Services</h3>
+          <ul class="footer__list">
+            <li><a href="index.html#services" class="footer__link">Bouquets personnalisés</a></li>
+            <li><a href="index.html#services" class="footer__link">Décoration d'événements</a></li>
+            <li><a href="index.html#services" class="footer__link">Ateliers floraux</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Contact</h3>
+          <ul class="footer__list">
+            <li><a href="tel:+33123456789" class="footer__link">01 23 45 67 89</a></li>
+            <li><a href="mailto:contact@bloompetals.fr" class="footer__link">contact@bloompetals.fr</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('main-nav');
+      if (!btn || !nav) return;
+
+      btn.addEventListener('click', function() {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('nav--open');
+      });
+
+      nav.querySelectorAll('.nav__link').forEach(function(link) {
+        link.addEventListener('click', function() {
+          nav.classList.remove('nav--open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Filtres réalisations
+    (function() {
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.realization-card');
+
+      filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var filter = this.getAttribute('data-filter');
+
+          // Update active button
+          filterBtns.forEach(function(b) {
+            b.classList.remove('filter-btn--active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          this.classList.add('filter-btn--active');
+          this.setAttribute('aria-selected', 'true');
+
+          // Filter cards
+          cards.forEach(function(card) {
+            var category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.style.display = '';
+              card.hidden = false;
+            } else {
+              card.style.display = 'none';
+              card.hidden = true;
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

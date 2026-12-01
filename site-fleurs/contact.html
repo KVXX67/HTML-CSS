@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BloomPetals — Contactez-nous pour votre projet floral. Devis gratuit, réponse sous 24h. Atelier-boutique à Paris 1er.">
+  <meta name="theme-color" content="#fdfaf6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contact — BloomPetals</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="BloomPetals — Accueil">
+        <img src="img/logo-bloompetals.png" alt="" class="logo__img" width="40" height="40" aria-hidden="true">
+        BloomPetals
+      </a>
+
+      <nav class="nav" id="main-nav" role="navigation" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="entreprise.html" class="nav__link">Entreprise</a></li>
+          <li><a href="realisations.html" class="nav__link">Réalisations</a></li>
+          <li><a href="contact.html" class="nav__link nav__link--active" aria-current="page">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--primary nav__cta">Nous contacter</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main-content" role="main">
+
+    <!-- PAGE HEADER -->
+    <header class="page-header" aria-labelledby="page-title">
+      <div class="container page-header__inner">
+        <span class="page-header__tag">Parlons de votre projet</span>
+        <h1 id="page-title" class="page-header__title">Contact<span>ez-nous</span></h1>
+        <p class="page-header__text">
+          Une question, un devis, une envie d'atelier ? Notre équipe vous répond sous 24h.
+        </p>
+      </div>
+    </header>
+
+    <!-- CONTACT GRID -->
+    <section class="section contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+
+          <!-- INFO CONTACT -->
+          <div class="contact__info">
+            <h2 id="contact-title" class="section__title">Discutons de vos fleurs</h2>
+            <p class="contact__intro">
+              Chaque projet est unique. Racontez-nous votre événement, vos envies, votre budget.
+              Nous vous recontactons pour affiner ensemble la création parfaite.
+            </p>
+
+            <div class="contact__details">
+              <article class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="contact-item__content">
+                  <h3 class="contact-item__label">Téléphone</h3>
+                  <a href="tel:+33123456789" class="contact-item__value">01 23 45 67 89</a>
+                  <p class="contact-item__note">Appel non surtaxé</p>
+                </div>
+              </article>
+
+              <article class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="contact-item__content">
+                  <h3 class="contact-item__label">Email</h3>
+                  <a href="mailto:contact@bloompetals.fr" class="contact-item__value">contact@bloompetals.fr</a>
+                  <p class="contact-item__note">Réponse sous 24h ouvrées</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- FORMULAIRE -->
+          <div class="contact__form-wrapper">
+            <form class="contact-form" action="#" method="POST" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="civilite" class="form-label">Civilité <span class="required" aria-hidden="true">*</span></label>
+                  <select id="civilite" name="civilite" class="form-select" required>
+                    <option value="">Choisir</option>
+                    <option value="madame">Madame</option>
+                    <option value="monsieur">Monsieur</option>
+                    <option value="mademoiselle">Mademoiselle</option>
+                    <option value="autre">Autre / Préfère ne pas préciser</option>
+                  </select>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="prenom" class="form-label">Prénom <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="prenom" name="prenom" class="form-input" required autocomplete="given-name" placeholder="Votre prénom">
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="nom" class="form-label">Nom <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="nom" name="nom" class="form-input" required autocomplete="family-name" placeholder="Votre nom">
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email" class="form-label">Email <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form-input" required autocomplete="email" placeholder="vous@exemple.fr">
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+                <div class="form-group">
+                  <label for="telephone" class="form-label">Téléphone</label>
+                  <input type="tel" id="telephone" name="telephone" class="form-input" autocomplete="tel" placeholder="06 00 00 00 00">
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <label for="adresse" class="form-label">Adresse postale</label>
+                  <textarea id="adresse" name="adresse" class="form-textarea" rows="3" placeholder="Adresse complète pour la livraison ou l'installation"></textarea>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <label for="type-projet" class="form-label">Type de projet <span class="required" aria-hidden="true">*</span></label>
+                  <select id="type-projet" name="type_projet" class="form-select" required>
+                    <option value="">Sélectionner</option>
+                    <option value="mariage">Mariage</option>
+                    <option value="evenement-pro">Événement d'entreprise</option>
+                    <option value="anniversaire">Anniversaire / Fête privée</option>
+                    <option value="bouquet">Bouquet personnalisé</option>
+                    <option value="atelier">Atelier floral</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <label for="date-evenement" class="form-label">Date de l'événement</label>
+                  <input type="date" id="date-evenement" name="date_evenement" class="form-input">
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <label for="budget" class="form-label">Budget estimé</label>
+                  <select id="budget" name="budget" class="form-select">
+                    <option value="">Non défini</option>
+                    <option value="moins-500">Moins de 500 €</option>
+                    <option value="500-1000">500 € – 1 000 €</option>
+                    <option value="1000-3000">1 000 € – 3 000 €</option>
+                    <option value="3000-5000">3 000 € – 5 000 €</option>
+                    <option value="plus-5000">Plus de 5 000 €</option>
+                  </select>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <label for="message" class="form-label">Votre message <span class="required" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" class="form-textarea" rows="5" required placeholder="Décrivez votre projet, vos envies, vos couleurs favorites, le style recherché..."></textarea>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--checkbox">
+                  <input type="checkbox" id="rgpd" name="rgpd" class="form-checkbox" required>
+                  <label for="rgpd" class="form-label form-label--checkbox">
+                    J'accepte que mes données soient utilisées pour me recontacter dans le cadre de ma demande.
+                    <a href="#" class="form-link">Politique de confidentialité</a>
+                    <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <span class="form-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group--full">
+                  <button type="submit" class="btn btn--primary btn--full">Envoyer ma demande</button>
+                </div>
+              </div>
+
+              <p class="form-note" aria-hidden="true">Les champs marqués <span class="required" aria-hidden="true">*</span> sont obligatoires.</p>
+            </form>
+
+            <!-- MESSAGE DE SUCCÈS (caché par défaut) -->
+            <div class="form-success" hidden aria-live="polite">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <h3>Message envoyé !</h3>
+              <p>Merci pour votre confiance. Nous vous recontactons sous 24h ouvrées.</p>
+              <button type="button" class="btn btn--secondary form-success__reset">Nouvelle demande</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo">
+        <img src="img/logo-bloompetals.png" alt="" class="footer__logo-img" width="32" height="32" aria-hidden="true">
+        BloomPetals
+      </a>
+          <p class="footer__tagline">Artisan fleuriste passionné, créant des émotions florales pour vos plus beaux moments depuis 2018.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navigation">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__list">
+            <li><a href="index.html" class="footer__link">Accueil</a></li>
+            <li><a href="entreprise.html" class="footer__link">Entreprise</a></li>
+            <li><a href="realisations.html" class="footer__link">Réalisations</a></li>
+            <li><a href="contact.html" class="footer__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Services</h3>
+          <ul class="footer__list">
+            <li><a href="index.html#services" class="footer__link">Bouquets personnalisés</a></li>
+            <li><a href="index.html#services" class="footer__link">Décoration d'événements</a></li>
+            <li><a href="index.html#services" class="footer__link">Ateliers floraux</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav">
+          <h3 class="footer__heading">Contact</h3>
+          <ul class="footer__list">
+            <li><a href="tel:+33123456789" class="footer__link">01 23 45 67 89</a></li>
+            <li><a href="mailto:contact@bloompetals.fr" class="footer__link">contact@bloompetals.fr</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Mobile menu toggle
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('main-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', function() {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', !expanded);
+          nav.classList.toggle('nav--open');
+        });
+
+        nav.querySelectorAll('.nav__link').forEach(function(link) {
+          link.addEventListener('click', function() {
+            nav.classList.remove('nav--open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Form handling
+      var form = document.querySelector('.contact-form');
+      var success = document.querySelector('.form-success');
+      var resetBtn = document.querySelector('.form-success__reset');
+
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          // Simple validation
+          var required = form.querySelectorAll('[required]');
+          var valid = true;
+          required.forEach(function(field) {
+            var errorEl = field.parentElement.querySelector('.form-error');
+            if (!field.value.trim()) {
+              field.classList.add('form-input--error');
+              if (errorEl) errorEl.textContent = 'Ce champ est requis';
+              valid = false;
+            } else {
+              field.classList.remove('form-input--error');
+              if (errorEl) errorEl.textContent = '';
+            }
+          });
+
+          if (valid) {
+            form.hidden = true;
+            if (success) success.hidden = false;
+          }
+        });
+
+        // Real-time validation clearing
+        form.querySelectorAll('input, select, textarea').forEach(function(field) {
+          field.addEventListener('input', function() {
+            if (field.classList.contains('form-input--error')) {
+              field.classList.remove('form-input--error');
+              var errorEl = field.parentElement.querySelector('.form-error');
+              if (errorEl) errorEl.textContent = '';
+            }
+          });
+        });
+      }
+
+      if (resetBtn && form && success) {
+        resetBtn.addEventListener('click', function() {
+          form.reset();
+          form.hidden = false;
+          success.hidden = true;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

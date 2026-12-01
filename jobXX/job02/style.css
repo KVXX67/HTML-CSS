@@ -1,0 +1,29 @@
+/* Style par défaut - background #88c1d0 (pour ≥ 1921px) */
+body {
+    background-color: #88c1d0;
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Résolution 1680px - 1920px - background #ffca4b */
+@media screen and (min-width: 1680px) and (max-width: 1920px) {
+    body {
+        background-color: #ffca4b;
+    }
+}
+
+/* Résolution 1280px - 1679px - background #275fa0 */
+@media screen and (min-width: 1280px) and (max-width: 1679px) {
+    body {
+        background-color: #275fa0;
+        color: white;
+    }
+}
+
+/* Résolution < 1280px - background #ffffff */
+@media screen and (max-width: 1279px) {
+    body {
+        background-color: #ffffff;
+    }
+}

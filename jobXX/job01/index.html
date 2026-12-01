@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job 01 - Responsive Design avec Media Queries</title>
+    <!-- Feuille de style par défaut -->
+    <link rel="stylesheet" href="style1.css">
+    <!-- Media queries pour charger les bonnes feuilles de style -->
+    <link rel="stylesheet" media="screen and (min-width: 1680px) and (max-width: 1920px)" href="style2.css">
+    <link rel="stylesheet" media="screen and (min-width: 1280px) and (max-width: 1679px)" href="style3.css">
+    <link rel="stylesheet" media="screen and (max-width: 1279px)" href="style4.css">
+</head>
+<body>
+    <h1>Job 01 - Test Responsive Design</h1>
+    <p>Redimensionnez la fenêtre pour voir le changement de couleur de fond :</p>
+    <ul>
+        <li>Par défaut (≥ 1921px) : #88c1d0 (bleu clair)</li>
+        <li>1680px - 1920px : #ffca4b (jaune)</li>
+        <li>1280px - 1679px : #275fa0 (bleu foncé)</li>
+        <li>< 1280px : #ffffff (blanc)</li>
+    </ul>
+</body>
+</html>

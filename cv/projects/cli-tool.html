@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Structure du projet Outil CLI d'Automatisation en Python">
+  <title>Outil CLI d'Automatisation — Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page">
+    <header class="header">
+      <a href="../mon-cv.html" class="back-link link" style="position:absolute;left:var(--container-padding);top:50%;transform:translateY(-50%);font-size:var(--text-sm);">← Retour au CV</a>
+      <h1 class="name">Outil CLI d'Automatisation</h1>
+      <p class="title-line">Python · Click/Typer · Pandas · Pydantic · Rich</p>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="section">
+        <h2 class="section-title">Architecture</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+          <pre class="file-tree"><code>src/cli_tool/
+├── cli.py              # Commandes Click/Typer
+├── core/               # Processor, registry, pipeline
+├── formats/            # Handlers CSV, JSON, Excel (ABC + plugins)
+├── transformers/       # Clean, normalize, filter, aggregate (ABC)
+├── validators/         # Schémas Pydantic + checker
+├── exporters/          # CSV, JSON, Excel, Parquet (ABC)
+├── ui/                 # Rich: tables, progress, themes, spinners
+└── utils/              # Paths, logging, helpers
+tests/                  # Unit (transformers, formats) + integration (CLI, E2E)
+.github/workflows/      # CI (lint, test, type-check) + release PyPI
+pyproject.toml          # Build uv, deps, scripts, mypy strict</code></pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Points clés</h2>
+        <div class="divider"></div>
+
+        <div class="projects-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Plugins</strong><br><small style="color:var(--color-text-secondary);">Entry-points pour formats/transformers. Extensible sans toucher au core.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Pipeline déclaratif</strong><br><small style="color:var(--color-text-secondary);">Load → Transform → Export configurable via CLI. Typé Pydantic.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">UI Rich</strong><br><small style="color:var(--color-text-secondary);">Tables colorées, progress bars, logs structurés, thèmes custom.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Packaging moderne</strong><br><small style="color:var(--color-text-secondary);">pyproject.toml, uv, wheel/sdist, publish PyPI auto, mypy strict.</small></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Commandes</h2>
+        <div class="divider"></div>
+
+        <div class="card" style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs);">
+            <thead><tr style="border-bottom:2px solid var(--color-border);"><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Commande</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Description</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Options clés</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">process</td><td style="padding:var(--space-2) var(--space-3);">Pipeline complet</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--input, --output, --format, --transforms</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">convert</td><td style="padding:var(--space-2) var(--space-3);">Convertir formats</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--from, --to, --delimiter</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">clean</td><td style="padding:var(--space-2) var(--space-3);">Nettoyer données</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--drop-na, --dedup, --trim</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">transform</td><td style="padding:var(--space-2) var(--space-3);">Appliquer transformations</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--normalize, --filter, --aggregate</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">validate</td><td style="padding:var(--space-2) var(--space-3);">Valider schéma</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--schema, --strict, --report</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">inspect</td><td style="padding:var(--space-2) var(--space-3);">Aperçu structure</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">--rows, --types, --stats</td></tr>
+              <tr><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">plugin</td><td style="padding:var(--space-2) var(--space-3);">Gérer plugins</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);">list, install, info</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><p class="footer-copyright">&copy; 2026 Iheb Chaouch</p></footer>
+  </div>
+</body>
+</html>

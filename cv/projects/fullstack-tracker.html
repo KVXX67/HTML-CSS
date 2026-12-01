@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Structure du projet Application Full-Stack de Suivi de Projets">
+  <title>Full-Stack Tracker — Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page">
+    <header class="header">
+      <a href="../mon-cv.html" class="back-link link" style="position:absolute;left:var(--container-padding);top:50%;transform:translateY(-50%);font-size:var(--text-sm);">← Retour au CV</a>
+      <h1 class="name">Application Full-Stack de Suivi</h1>
+      <p class="title-line">JavaScript · Node.js · Express · MongoDB · Socket.io · Vite</p>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="section">
+        <h2 class="section-title">Architecture (Monorepo)</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+          <pre class="file-tree"><code>backend/
+├── src/
+│   ├── index.js              # Express + Socket.io
+│   ├── config/               # DB (Mongoose), env, socket
+│   ├── controllers/          # auth, project, task, board, notification, analytics
+│   ├── middlewares/          # auth, validation, errors, permissions
+│   ├── models/               # User, Project, Board, Column, Task, Comment, Notification, Activity
+│   ├── routes/               # REST endpoints par domaine (+ /api/analytics)
+│   ├── services/             # Logique métier + socketService, analyticsService
+│   ├── sockets/              # connection, events, rooms (par projet)
+│   └── validators/           # Schémas Zod
+frontend/
+├── src/
+│   ├── main.js               # Vite entry
+│   ├── App.js                # Router + providers
+│   ├── components/
+│   │   ├── ui/               # Button, Input, Modal, Dropdown, Avatar, Chart, StatCard
+│   │   ├── layout/           # Header, Sidebar, BoardLayout, DashboardLayout
+│   │   ├── board/            # BoardView, Column, TaskCard, TaskModal
+│   │   ├── project/          # ProjectCard, List, Form
+│   │   ├── dashboard/        # DashboardView, KPICards, Charts, ActivityFeed, ExportButton
+│   │   └── notifications/    # Bell, List
+│   ├── hooks/                # useAuth, useProjects, useBoard, useSocket, useDragDrop, useAnalytics
+│   ├── services/             # api, authApi, projectApi, analyticsApi, socket client
+│   ├── stores/               # Zustand: auth, project, board, analytics
+│   └── utils/                # date, format, validation, chartHelpers
+docker-compose.yml            # Stack complète</code></pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Points clés</h2>
+        <div class="divider"></div>
+
+        <div class="projects-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <article class="card"><strong style="color:var(--color-text-primary);">Monorepo</strong><br><small style="color:var(--color-text-secondary);">Backend + Frontend dans un repo, déployés ensemble (Vercel).</small></article>
+          <article class="card"><strong style="color:var(--color-text-primary);">Temps réel</strong><br><small style="color:var(--color-text-secondary);">Socket.io rooms par projet, événements typés, reconnexion auto, auth handshake.</small></article>
+          <article class="card"><strong style="color:var(--color-text-primary);">Drag & Drop natif</strong><br><small style="color:var(--color-text-secondary);">HTML5 API sans librairie. Optimistic UI + sync serveur.</small></article>
+          <article class="card"><strong style="color:var(--color-text-primary);">Frontend modulaire</strong><br><small style="color:var(--color-text-secondary);">Composants UI réutilisables, hooks custom, stores Zustand, zero framework runtime.</small></article>
+          <article class="card"><strong style="color:var(--color-text-primary);">Dashboard analytics</strong><br><small style="color:var(--color-text-secondary);">KPIs temps réel, graphiques avancement/burndown, charge équipe, export PDF, filtres période.</small></article>
+          <article class="card"><strong style="color:var(--color-text-primary);">Activity tracking</strong><br><small style="color:var(--color-text-secondary);">Journal d'activité complet (CRUD tâches, déplacements, commentaires, assignations) pour audit et analytics.</small></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Dashboard — Fonctionnalités</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+          <ul style="list-style:none;padding:0;margin:0;display:grid;gap:var(--space-3);">
+            <li style="display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-bg-alt);border-radius:var(--radius-md);"><span style="font-family:var(--font-mono);color:var(--accent);font-size:var(--text-lg);">1</span><div><strong style="color:var(--color-text-primary);">KPIs temps réel</strong><br><small style="color:var(--color-text-secondary);">Tâches totales, en cours, terminées, en retard, taux de completion par projet.</small></div></li>
+            <li style="display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-bg-alt);border-radius:var(--radius-md);"><span style="font-family:var(--font-mono);color:var(--accent);font-size:var(--text-lg);">2</span><div><strong style="color:var(--color-text-primary);">Graphiques avancement</strong><br><small style="color:var(--color-text-secondary);">Burndown chart, velocity par sprint, répartition par statut/priorité/membre (Chart.js).</small></div></li>
+            <li style="display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-bg-alt);border-radius:var(--radius-md);"><span style="font-family:var(--font-mono);color:var(--accent);font-size:var(--text-lg);">3</span><div><strong style="color:var(--color-text-primary);">Charge équipe</strong><br><small style="color:var(--color-text-secondary);">Heatmap disponibilité, tâches assignées par membre, détection surcharge/sous-charge.</small></div></li>
+            <li style="display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-bg-alt);border-radius:var(--radius-md);"><span style="font-family:var(--font-mono);color:var(--accent);font-size:var(--text-lg);">4</span><div><strong style="color:var(--color-text-primary);">Filtres & export</strong><br><small style="color:var(--color-text-secondary);">Période (semaine/mois/trimestre), projet, membre, statut. Export PDF/CSV rapport complet.</small></div></li>
+            <li style="display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-bg-alt);border-radius:var(--radius-md);"><span style="font-family:var(--font-mono);color:var(--accent);font-size:var(--text-lg);">5</span><div><strong style="color:var(--color-text-primary);">Activity feed</strong><br><small style="color:var(--color-text-secondary);">Journal chronologique temps réel (création, déplacement, commentaire, assignation) avec filtres.</small></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Modèles principaux</h2>
+        <div class="divider"></div>
+
+        <div class="card" style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-sm);">
+            <thead><tr style="border-bottom:2px solid var(--color-border);"><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Modèle</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Champs clés</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Relations</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">User</td><td style="padding:var(--space-2) var(--space-3);">email, passwordHash, name, avatar</td><td style="padding:var(--space-2) var(--space-3);">Projects[] (member), Tasks[] (assignee)</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">Project</td><td style="padding:var(--space-2) var(--space-3);">name, owner, members[{user,role}], settings</td><td style="padding:var(--space-2) var(--space-3);">Boards[], Members</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">Board</td><td style="padding:var(--space-2) var(--space-3);">name, project, columns[], position</td><td style="padding:var(--space-2) var(--space-3);">Project, Columns[]</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">Column</td><td style="padding:var(--space-2) var(--space-3);">name, board, tasks[], position, color</td><td style="padding:var(--space-2) var(--space-3);">Board, Tasks[]</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">Task</td><td style="padding:var(--space-2) var(--space-3);">title, column, assignee, labels[], dueDate, subtasks[]</td><td style="padding:var(--space-2) var(--space-3);">Column, User, Comments[]</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-text-tertiary);">Activity</td><td style="padding:var(--space-2) var(--space-3);">user, action, entity, entityId, metadata, timestamp</td><td style="padding:var(--space-2) var(--space-3);">User, Project, Task</td></tr>
+              <tr><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-text-tertiary);">Notification</td><td style="padding:var(--space-2) var(--space-3);">user, type, entity, entityId, read</td><td style="padding:var(--space-2) var(--space-3);">User</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><p class="footer-copyright">&copy; 2026 Iheb Chaouch</p></footer>
+  </div>
+</body>
+</html>

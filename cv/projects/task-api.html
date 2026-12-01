@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Structure du projet API REST de Gestion de Tâches">
+  <title>API REST de Gestion de Tâches — Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <div class="page">
+    <header class="header">
+      <a href="../mon-cv.html" class="back-link link" style="position:absolute;left:var(--container-padding);top:50%;transform:translateY(-50%);font-size:var(--text-sm);">← Retour au CV</a>
+      <h1 class="name">API REST de Gestion de Tâches</h1>
+      <p class="title-line">Node.js · Express · PostgreSQL · JWT · Docker</p>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="section">
+        <h2 class="section-title">Architecture</h2>
+        <div class="divider"></div>
+
+        <div class="card">
+          <pre class="file-tree"><code>src/
+├── app.js              # Entrée Express
+├── config/             # DB, env (Zod), Swagger
+├── controllers/        # auth, tasks, users
+├── middlewares/        # auth, RBAC, validation, errors, rate-limit
+├── models/             # User, Task, RefreshToken
+├── repositories/       # Requêtes DB isolées
+├── routes/             # auth, tasks, users
+├── services/           # Logique métier
+├── utils/              # AppError, catchAsync, helpers
+└── validators/         # Schémas Zod
+tests/                  # Intégration (Jest+Supertest) + unit
+docker/                 # Dockerfile multi-stage, compose
+.github/workflows/      # CI/CD GitHub Actions</code></pre>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Points clés</h2>
+        <div class="divider"></div>
+
+        <div class="projects-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Modulaire</strong><br><small style="color:var(--color-text-secondary);">Routes → Controllers → Services → Repositories. Responsabilités séparées.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Auth JWT + Refresh</strong><br><small style="color:var(--color-text-secondary);">Access tokens 15min, refresh 7j en DB avec rotation. RBAC admin/user.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">Validation & Docs</strong><br><small style="color:var(--color-text-secondary);">Zod runtime + Swagger auto. Tests intégration >85%.</small></article>
+          <article class="card" style="padding:var(--space-3);"><strong style="color:var(--color-text-primary);">DevOps</strong><br><small style="color:var(--color-text-secondary);">Docker multi-stage, GH Actions CI/CD, compose local.</small></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Endpoints</h2>
+        <div class="divider"></div>
+
+        <div class="card" style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs);">
+            <thead><tr style="border-bottom:2px solid var(--color-border);"><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Méthode</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Route</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Description</th><th style="padding:var(--space-2) var(--space-3);text-align:left;font-weight:600;">Auth</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">POST</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/auth/register</td><td style="padding:var(--space-2) var(--space-3);">Inscription</td><td style="padding:var(--space-2) var(--space-3);">Public</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">POST</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/auth/login</td><td style="padding:var(--space-2) var(--space-3);">Connexion</td><td style="padding:var(--space-2) var(--space-3);">Public</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--accent);">POST</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/auth/refresh</td><td style="padding:var(--space-2) var(--space-3);">Renouveler token</td><td style="padding:var(--space-2) var(--space-3);">Refresh</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">GET</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/tasks</td><td style="padding:var(--space-2) var(--space-3);">Liste (filtres, pagination)</td><td style="padding:var(--space-2) var(--space-3);">Bearer</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">POST</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/tasks</td><td style="padding:var(--space-2) var(--space-3);">Créer</td><td style="padding:var(--space-2) var(--space-3);">Bearer</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">GET</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/tasks/:id</td><td style="padding:var(--space-2) var(--space-3);">Détail</td><td style="padding:var(--space-2) var(--space-3);">Bearer</td></tr>
+              <tr style="border-bottom:1px solid var(--color-border);"><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">PATCH</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/tasks/:id</td><td style="padding:var(--space-2) var(--space-3);">MAJ (owner/admin)</td><td style="padding:var(--space-2) var(--space-3);">Bearer</td></tr>
+              <tr><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);color:var(--color-accent-warm);">DELETE</td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);">/api/tasks/:id</td><td style="padding:var(--space-2) var(--space-3);">Supprimer (owner/admin)</td><td style="padding:var(--space-2) var(--space-3);">Bearer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><p class="footer-copyright">&copy; 2026 Iheb Chaouch</p></footer>
+  </div>
+</body>
+</html>

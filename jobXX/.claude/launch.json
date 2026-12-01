@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "digitalpanda-live",
+      "runtimeExecutable": "echo",
+      "runtimeArgs": ["no-server"],
+      "port": 8080,
+      "url": "https://www.digitalpanda.com/"
+    }
+  ]
+}
